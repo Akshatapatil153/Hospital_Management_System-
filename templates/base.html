@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Management</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"> Bootstrap Icons
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"> -->
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #90a4c2;
+            color: white;
+            padding-top: 20px;
+        }
+        
+        .sidebar h4 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+        
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    {% if request.user.is_authenticated %}
+    <div class="sidebar">
+
+        {% if request.user.role == "admin" %}
+        <h4>Admin Panel</h4>
+
+        <a href="{% url 'adminpanel:dashboard' %}">Dashboard</a>
+        <a href="{% url 'adminpanel:doctors_list' %}">Doctors</a>
+        <a href="{% url 'adminpanel:patients_list' %}">Patients</a>
+        <a href="{% url 'adminpanel:appointments' %}">Appointments</a>
+        <a href="{% url 'adminpanel:registered_users' %}">Registered Users</a>
+        <a href="{% url 'adminpanel:search_doctor' %}">Search Doctor</a>
+        <a href="{% url 'adminpanel:search_patient' %}">Search Patient</a>
+        <a href="{% url 'adminpanel:doctor_report' %}">Reports</a>
+        <a href="{% url 'adminpanel:webpage_update' %}">Website Page</a>
+        <a href="{% url 'adminpanel:admin_profile' %}">
+                Profile
+            </a>
+        <a href="{% url 'adminpanel:admin_change_password' %}">
+                Change Password
+            </a> {% endif %} {% if request.user.role == "doctor" %}
+        <h4>Doctor Panel</h4>
+
+        <a href="{% url 'doctor:doctor_dashboard' %}">Dashboard</a>
+        <a href="{% url 'doctor:doctor_appointments' %}">Appointments</a>
+        <a href="{% url 'doctor:doctor_patients' %}">Patients</a>
+        <a href="{% url 'doctor:search_patient' %}">Search Patient</a>
+        <a href="{% url 'doctor:search_appointment' %}">Search Appointment</a>
+        <a href="{% url 'doctor:report_patients' %}">Reports</a>
+        <a href="{% url 'doctor:doctor_profile' %}">Profile</a>
+        <a href="{% url 'doctor:doctor_change_password' %}">Change Password</a> {% endif %} {% if request.user.role == "patient" %}
+        <h4>Patient Panel</h4>
+
+        <a href="{% url 'patient:patient_dashboard' %}">Dashboard</a>
+        <a href="{% url 'patient:book_appointment' %}">Book Appointment</a>
+        <a href="{% url 'patient:appointment_history' %}">Appointment History</a>
+        <a href="{% url 'patient:patient_profile' %}">Profile</a>
+        <a href="{% url 'patient:patient_change_password' %}">Change Password</a> {% endif %}
+
+        <a href="{% url 'accounts:logout' %}" class="text-warning fw-bold mt-4">Logout</a>
+
+    </div>
+    {% endif %}
+
+
+    <div class="content">
+        {% block content %} {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

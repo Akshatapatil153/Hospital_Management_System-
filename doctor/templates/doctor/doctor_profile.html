@@ -1,0 +1,198 @@
+> Bhushan Patil:
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Bootstrap Icons & Select2 CSS for searchable dropdown -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<div class="container my-5">
+    <h2 class="mb-4 text-primary"><i class="bi bi-person-badge"></i> Doctor Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        {% csrf_token %}
+        <div class="row g-4">
+
+            <!-- Profile Picture -->
+            <div class="col-md-6 text-center">
+                <label class="form-label"><i class="bi bi-image"></i> Profile Picture</label><br>
+                {% if doctor.profile_picture %}
+                    <img id="profilePreview" src="{{ doctor.profile_picture.url }}" class="rounded-circle mb-2 border" width="150">
+                {% else %}
+                    <img id="profilePreview" src="{% static 'images/default-profile.png' %}" class="rounded-circle mb-2 border" width="150">
+                {% endif %}
+                <input type="file" name="profile_picture" class="form-control mt-2" id="profileInput" accept="image/*">
+            </div>
+
+            <!-- Education -->
+            <div class="col-md-6">
+                <label class="form-label"><i class="bi bi-book"></i> Education</label>
+                <input type="text" name="education" class="form-control" value="{{ doctor.education }}" placeholder="e.g., MBBS, MD" required>
+                <div class="invalid-feedback">Please enter your education.</div>
+            </div>
+
+            <!-- Experience -->
+            <div class="col-md-4">
+                <label class="form-label"><i class="bi bi-hourglass-split"></i> Experience (Years)</label>
+                <input type="number" name="experience" class="form-control" value="{{ doctor.experience }}" min="0" placeholder="Years of experience" required>
+                <div class="invalid-feedback">Please enter valid experience.</div>
+            </div>
+
+            <!-- Fees -->
+            <div class="col-md-4">
+                <label class="form-label"><i class="bi bi-currency-rupee"></i> Fees (₹)</label>
+                <input type="number" name="fees" class="form-control" value="{{ doctor.fees }}" min="0" placeholder="Consultation fees" required>
+                <div class="invalid-feedback">Please enter consultation fees.</div>
+            </div>
+
+            <!-- Specialization with searchable dropdown -->
+            <div class="col-md-4">
+                <label class="form-label"><i class="bi bi-list-ul"></i> Specialization</label>
+                <select name="specialization" class="form-select select2" required>
+                    <option value="">-- Select --</option>
+                    {% for sp in specializations %}
+                        <option value="{{ sp.id }}" {% if doctor.specialization and doctor.specialization.id == sp.id %}selected{% endif %}>
+                            {{ sp.title }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div class="invalid-feedback">Please select specialization.</div>
+            </div>
+
+            <!-- Biography -->
+            <div class="col-12">
+                <label class="form-label"><i class="bi bi-pencil-square"></i> Biography</label>
+                <textarea name="bio" class="form-control" rows="4" placeholder="Write something about yourself..." required>{{ doctor.bio }}</textarea>
+                <div class="invalid-feedback">Please enter your biography.</div>
+
+
+<!-- Collapsible Additional Info -->
+            <div class="col-12">
+                <p>
+                    <a class="btn btn-info btn-sm" data-bs-toggle="collapse" href="#additionalInfo" role="button" aria-expanded="false" aria-controls="additionalInfo">
+                        <i class="bi bi-plus-circle"></i> Additional Info
+                    </a>
+                </p>
+                <div class="collapse" id="additionalInfo">
+                    <div class="card card-body">
+                        <label class="form-label">Clinic Address</label>
+                        <input type="text" name="clinic_address" class="form-control" placeholder="Clinic location">
+                        <label class="form-label mt-2">Contact Number</label>
+                        <input type="tel" name="contact" class="form-control" placeholder="Phone number">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Button -->
+            <div class="col-12 text-end">
+                <button class="btn btn-success btn-lg">
+                    <i class="bi bi-check-circle"></i> Update Profile
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    // Select2 Initialization
+    $(document).ready(function() {
+        $('.select2').select2({
+            placeholder: "Select Specialization",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+
+    // Profile image preview
+    const inputFile = document.getElementById('profileInput');
+    const preview = document.getElementById('profilePreview');
+
+    inputFile.addEventListener('change', (event) => {
+        if(event.target.files && event.target.files[0]){
+            preview.src = URL.createObjectURL(event.target.files[0]);
+        }
+    });
+
+    // Bootstrap form validation
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Doctor Profile</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Profile Picture</label><br>
+        {% if doctor.profile_picture %}
+            <img src="{{ doctor.profile_picture.url }}" width="120" class="mb-2 rounded">
+        {% endif %}
+        <input type="file" name="profile_picture" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Education</label>
+        <input type="text" name="education" class="form-control" value="{{ doctor.education }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Experience (Years)</label>
+        <input type="number" name="experience" class="form-control" value="{{ doctor.experience }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Fees (₹)</label>
+        <input type="number" name="fees" class="form-control" value="{{ doctor.fees }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Specialization</label>
+        <select name="specialization" class="form-control">
+            <option value="">-- Select --</option>
+            {% for sp in specializations %}
+                <option value="{{ sp.id }}" {% if doctor.specialization and doctor.specialization.id == sp.id %}selected{% endif %}>
+                    {{ sp.title }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Biography</label>
+        <textarea name="bio" class="form-control" rows="3">{{ doctor.bio }}</textarea>
+    </div>
+
+    <button class="btn btn-primary">Update Profile</button>
+</form>
+
+{% endblock %} {% endcomment %}

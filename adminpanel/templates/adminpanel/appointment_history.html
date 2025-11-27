@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ==================== PAGE STYLE ==================== -->
+<style>
+    body {
+        background: #ece8ea;
+        padding: 30px;
+        font-family: "Poppins", sans-serif;
+    }
+
+    .page-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .appointments-card {
+        background: rgba(187, 188, 204, 1);
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.08);
+        animation: fadeIn 0.5s ease;
+    }
+
+    table {
+        border-radius: 12px !important;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #e3a4d0 !important;
+        font-weight: 600;
+        color: #333;
+    }
+
+    tbody tr:hover {
+        background: #efc1e1 !important;
+        transition: 0.25s ease;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.82rem;
+    }
+
+    .status-Pending { background: #ffeb99; color: #9a7a00; }
+    .status-Approved { background: #c5f7d4; color: #1e7e34; }
+    .status-Cancelled { background: #ffb3b3; color: #b30000; }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1;}
+    }
+</style>
+
+<!-- ==================== PAGE CONTENT ==================== -->
+
+<h2 class="page-title">All Appointments</h2>
+
+<div class="appointments-card">
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Mobile</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.doctor.email }}</td>
+                <td>{{ a.patient_name }}</td>
+                <td>{{ a.patient_mobile }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td>
+                    <span class="badge-status status-{{ a.status }}">
+                        {{ a.status }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No appointments</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>All Appointments</h2>
+
+<table class="table table-bordered mt-4">
+    <thead class="table-secondary">
+        <tr>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Mobile</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.doctor.email }}</td>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.patient_mobile }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.status }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No appointments</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

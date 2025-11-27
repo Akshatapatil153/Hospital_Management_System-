@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-lg p-4" style="width: 550px; border-radius: 18px;">
+
+        <h3 class="text-center mb-4">
+            <i class="bi bi-person-lines-fill text-primary"></i> Edit Patient
+        </h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-person-fill"></i> Name
+                </label>
+                <input name="name" value="{{ patient.name }}" class="form-control" required>
+            </div>
+
+            <!-- Mobile -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-phone-fill"></i> Mobile
+                </label>
+                <input name="mobile" value="{{ patient.mobile }}" class="form-control" required>
+            </div>
+
+            <!-- Age -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-calendar2-heart-fill"></i> Age
+                </label>
+                <input name="age" type="number" value="{{ patient.age }}" class="form-control">
+            </div>
+
+            <!-- Disease -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-activity"></i> Disease
+                </label>
+                <input name="disease" value="{{ patient.disease }}" class="form-control">
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-geo-alt-fill"></i> Address
+                </label>
+                <textarea name="address" class="form-control" rows="3">{{ patient.address }}</textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="btn btn-primary w-100 mt-3">
+                <i class="bi bi-check-circle-fill"></i> Update Patient
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Patient</h2>
+
+<form method="POST" class="mt-3">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input name="name" value="{{ patient.name }}" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Mobile</label>
+        <input name="mobile" value="{{ patient.mobile }}" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Age</label>
+        <input name="age" value="{{ patient.age }}" class="form-control" type="number">
+    </div>
+
+    <div class="mb-3">
+        <label>Disease</label>
+        <input name="disease" value="{{ patient.disease }}" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <textarea name="address" class="form-control">{{ patient.address }}</textarea>
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+</form>
+
+{% endblock %} {% endcomment %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e8f1ff, #cfe5ff);
+        font-family: "Poppins", sans-serif;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #0d47a1;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    .users-card {
+        background: #ffffffee;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        transition: 0.3s ease;
+        backdrop-filter: blur(6px);
+    }
+    .users-card:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .table-responsive {
+        margin-top: 20px;
+    }
+
+    .table thead {
+        background-color: #b3b7bbff !important;
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #eef5ff !important;
+    }
+
+    .fw-semibold {
+        color: #0d47a1;
+    }
+
+    .delete-btn {
+        background-color: #1976d2;
+        border: none;
+        color: white;
+        transition: 0.3s;
+        border-radius: 6px;
+    }
+    .delete-btn:hover {
+        background-color: #0d47a1;
+        transform: scale(1.05);
+    }
+
+    .text-muted {
+        color: #555 !important;
+    }
+
+</style>
+
+<div class="container mt-4">
+
+    <div class="users-card">
+
+        <h2 class="page-title">Registered Users (Booked Appointments)</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle shadow-sm">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ u.patient__email }}
+                        </td>
+                        
+                        <td class="text-center">
+                            <a class="btn delete-btn shadow-sm btn-sm"
+                               href="{% url 'adminpanel:delete_user' u.patient__id %}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-center text-muted py-3">
+                            No users yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Registered Users (Booked Appointments)</h2>
+
+<table class="table table-bordered mt-4">
+    <thead class="table-warning">
+        <tr>
+            <th>Email</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.patient__email }}</td>
+            <td>
+                <a class="btn btn-danger btn-sm" href="{% url 'adminpanel:delete_user' u.patient__id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No users yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h2 class="fw-bold text-primary">
+        <i class="bi bi-person-badge"></i> Doctor Profile
+    </h2>
+</div>
+
+<!-- Profile Card -->
+<div class="card shadow-lg border-0 rounded-4 p-4 bg-white">
+    <div class="row g-4">
+
+        <!-- Profile Icon -->
+        <div class="col-md-3 d-flex justify-content-center align-items-start">
+            <div class="profile-img bg-light rounded-circle shadow d-flex justify-content-center align-items-center"
+                 style="width: 120px; height: 120px;">
+                <i class="bi bi-person-circle text-secondary" style="font-size: 4rem;"></i>
+            </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="col-md-9">
+            <h3 class="fw-bold mb-1 text-dark">{{ doctor.email }}</h3>
+
+            <p class="mb-1">
+                <span class="fw-semibold text-muted">Role:</span>
+                <span class="badge bg-primary fs-6">{{ doctor.role }}</span>
+            </p>
+
+            <p class="mt-3">
+                <span class="fw-semibold text-muted">Specializations:</span><br>
+                <span class="text-secondary">
+                    (Optional — add if needed)
+                </span>
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-4 d-flex gap-3 flex-wrap">
+                <a href="{% url 'adminpanel:doctor_appointments' doctor.id %}" 
+                   class="btn btn-success px-4 py-2 rounded-pill shadow-sm">
+                    <i class="bi bi-calendar-check"></i> View Appointments
+                </a>
+
+                <a href="{% url 'adminpanel:doctor_patients' doctor.id %}" 
+                   class="btn btn-warning px-4 py-2 rounded-pill shadow-sm text-white">
+                    <i class="bi bi-people"></i> View Patients
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Extra Styling -->
+<style>
+    .profile-img:hover {
+        transform: scale(1.05);
+        transition: 0.3s ease-in-out;
+    }
+    .card {
+        transition: box-shadow .3s ease;
+    }
+    .card:hover {
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    }
+</style>
+
+{% endblock %}
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Doctor Profile</h2>
+
+<div class="card p-4 shadow mt-4">
+    <h4>{{ doctor.email }}</h4>
+    <p><strong>Role:</strong> {{ doctor.role }}</p>
+    <p><strong>Specializations:</strong> (Optional — add if needed)</p>
+
+    <a href="{% url 'adminpanel:doctor_appointments' doctor.id %}" class="btn btn-success mt-3">View Appointments</a>
+    <a href="{% url 'adminpanel:doctor_patients' doctor.id %}" class="btn btn-warning mt-3">View Patients</a>
+</div>
+
+{% endblock %} {% endcomment %}

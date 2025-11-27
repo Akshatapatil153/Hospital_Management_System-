@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - MEDPRIME HOSPITAL</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+
+            /* SAME HOSPITAL BUILDING BACKGROUND AS REGISTER PAGE */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+                url("https://th.bing.com/th/id/OIP.MMx2yGOtQijujo_XkKE6HQHaFc?w=224&h=180&c=7&r=0&o=7&pid=1.7&rm=3")
+                no-repeat center center/cover;
+
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* GLASS FORM */
+        .login-container {
+            width: 400px;
+            padding: 40px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* LOGO / HOSPITAL NAME */
+        .logo-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-box img {
+            width: 95px;
+            animation: neonGlow 2s infinite alternate;
+        }
+
+        @keyframes neonGlow {
+            0% { filter: drop-shadow(0 0 4px #00eaff); }
+            50% { filter: drop-shadow(0 0 10px #00eaff); }
+            100% { filter: drop-shadow(0 0 4px #00eaff); }
+        }
+
+        .logo-box h1 {
+            margin: 10px 0 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: #00eaff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #00eaff;
+        }
+
+        .logo-box h4 {
+            margin-top: 5px;
+            font-weight: 300;
+            font-size: 14px;
+            color: #d9faff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        label {
+            font-weight: 400;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #00eaff;
+            border: none;
+            color: #003a4a;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00bbd4;
+            transform: translateY(-2px);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer-text a {
+            color: #87f2ff;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #ffb3b3;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LOGO + HOSPITAL NAME -->
+    <div class="logo-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Hospital Logo">
+        <h1>MEDPRIME HOSPITAL</h1>
+        <h4>Advanced Multispeciality Healthcare</h4>
+    </div>
+
+    <h2>Login</h2>
+
+    <form method="post" action="{% url 'accounts:login' %}">
+        {% csrf_token %}
+
+        <label for="id_email">Email</label>
+        <input type="email" name="email" id="id_email" required>
+
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" required>
+
+        <label for="id_role">Role</label>
+        <select name="role" id="id_role" required>
+            <option value="">Select your role</option>
+            <option value="admin">Admin</option>
+            <option value="doctor">Doctor</option>
+            <option value="patient">Patient</option>
+        </select>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="footer-text">
+        Don't have an account?
+        <a href="{% url 'accounts:register' %}">Register here</a>
+    </div>
+
+    {% if messages %}
+    <div class="message">
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

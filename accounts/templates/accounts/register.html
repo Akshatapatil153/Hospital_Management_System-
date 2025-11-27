@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Register - Sancheti Hospital</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Professional blurred hospital background */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+                url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=2070&auto=format&fit=crop") 
+                no-repeat center center/cover;
+        }
+
+        .register-container {
+            width: 430px;
+            padding: 35px;
+            border-radius: 15px;
+
+            /* Glassmorphism effect */
+            background: rgba(255, 255, 255, 0.17);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* LOGO / HOSPITAL NAME */
+        .brand-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-box h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+            color: #00eaff;
+            letter-spacing: 1px;
+        }
+
+        .brand-box h3 {
+            margin: 5px 0 20px;
+            font-weight: 300;
+            color: #d9f9ff;
+            font-size: 17px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+            color: #f2f2f2;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0d6efd;
+            border: none;
+            color: white;
+            font-size: 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #084dbf;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 15px;
+        }
+
+        .footer-text a {
+            color: #00c3ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .errorlist {
+            color: #ffaaaa;
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="register-container">
+
+        <!-- SANCHETI HOSPITAL Branding Section -->
+        <div class="brand-box">
+            <h1>SANCHETI HOSPITAL</h1>
+            <h3>Advanced Multispeciality Healthcare</h3>
+        </div>
+
+        <h2>Create Account</h2>
+
+        <form method="post" enctype="multipart/form-data" action="{% url 'accounts:register' %}">
+            {% csrf_token %}
+
+            <!-- Email -->
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" value="{{ form.email.value|default_if_none:'' }}" required />
+            {% for error in form.email.errors %}
+                <div class="errorlist">{{ error }}</div>
+            {% endfor %}
+
+            <!-- Role -->
+            <label for="id_role">Role</label>
+            <select name="role" id="id_role" required>
+                <option value="">Select your role</option>
+                {% for key, value in form.fields.role.choices %}
+                    <option value="{{ key }}" {% if form.role.value == key %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+            {% for error in form.role.errors %}
+                <div class="errorlist">{{ error }}</div>
+            {% endfor %}
+
+            <!-- Password -->
+            <label for="id_password1">Password</label>
+            <input type="password" name="password1" id="id_password1" required />
+            {% for error in form.password1.errors %}
+                <div class="errorlist">{{ error }}</div>
+            {% endfor %}
+
+            <!-- Confirm Password -->
+            <label for="id_password2">Confirm Password</label>
+            <input type="password" name="password2" id="id_password2" required />
+            {% for error in form.password2.errors %}
+                <div class="errorlist">{{ error }}</div>
+            {% endfor %}
+
+            <!-- Profile Picture -->
+            <label for="id_profile_picture">Profile Picture</label>
+            <input type="file" name="profile_picture" id="id_profile_picture" />
+            {% for error in form.profile_picture.errors %}
+                <div class="errorlist">{{ error }}</div>
+            {% endfor %}
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="footer-text">
+            Already have an account?
+            <a href="{% url 'accounts:login' %}">Login here</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

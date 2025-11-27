@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">
+    <i class="bi bi-file-earmark-bar-graph-fill text-danger"></i>
+    Appointment Report
+</h2>
+
+<!-- Filter Card -->
+<div class="card shadow-sm p-3 mb-4">
+    <h5 class="mb-3"><i class="bi bi-funnel-fill text-primary"></i> Filter by Date</h5>
+
+    <form method="POST" class="row g-3">
+        {% csrf_token %}
+
+        <div class="col-md-4">
+            <label class="form-label"><i class="bi bi-calendar-check"></i> Start Date</label>
+            <input type="date" name="start" class="form-control" required>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label"><i class="bi bi-calendar-event"></i> End Date</label>
+            <input type="date" name="end" class="form-control" required>
+        </div>
+
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-primary w-100">
+                <i class="bi bi-graph-up-arrow"></i> Generate
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Search within results -->
+<form method="GET" class="mb-3">
+    <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control"
+               placeholder="Search patient, symptoms, date...">
+        <button class="btn btn-outline-danger">Search</button>
+    </div>
+</form>
+
+<!-- Report Table -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-danger">
+                    <tr>
+                        <th><i class="bi bi-person-fill"></i> Patient</th>
+                        <th><i class="bi bi-phone-fill"></i> Mobile</th>
+                        <th><i class="bi bi-calendar-event-fill"></i> Date</th>
+                        <th><i class="bi bi-clipboard2-pulse-fill"></i> Symptoms</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+                        <!-- Patient Name with Avatar -->
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-danger text-white d-flex justify-content-center align-items-center me-2"
+                                     style="width:38px; height:38px; font-weight:600;">
+                                    {{ a.patient_name|slice:":1" }}
+                                </div>
+                                {{ a.patient_name }}
+                            </div>
+                        </td>
+
+                        <td>{{ a.patient_mobile }}</td>
+
+                        <!-- Date Badge -->
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-calendar2-week"></i> {{ a.date }}
+                            </span>
+                        </td>
+
+                        <!-- Symptoms -->
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                <i class="bi bi-heart-pulse-fill"></i> {{ a.symptoms }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-3">
+                            <i class="bi bi-exclamation-circle text-muted fs-4"></i><br>
+                            <span class="text-muted">No records found</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Appointment Report</h2>
+
+<form method="POST" class="row g-3">
+    {% csrf_token %}
+
+    <div class="col-md-4">
+        <label>Start Date</label>
+        <input type="date" name="start" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label>End Date</label>
+        <input type="date" name="end" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="text-white">..</label>
+        <button class="btn btn-primary w-100">Generate</button>
+    </div>
+</form>
+
+<table class="table table-bordered mt-4">
+    <thead class="table-danger">
+        <tr>
+            <th>Patient</th>
+            <th>Mobile</th>
+            <th>Date</th>
+            <th>Symptoms</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.patient_mobile }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.symptoms }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No records</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .page-title {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    .doctor-table-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+    }
+    .doctor-table-card:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f5faff !important;
+    }
+
+    .action-btn a {
+        width: 100px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="doctor-table-card">
+
+        <h2 class="page-title">Doctors List</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped align-middle">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Profile</th>
+                        <th>Appointments</th>
+                        <th>Patients</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in doctors %}
+                    <tr>
+                        <td class="fw-semibold">{{ d.email }}</td>
+                        <td>{{ d.role }}</td>
+
+                        <td class="text-center action-btn">
+                            <a class="btn btn-info btn-sm shadow-sm" 
+                               href="{% url 'adminpanel:doctor_profile' d.id %}">
+                                View
+                            </a>
+                        </td>
+
+                        <td class="text-center action-btn">
+                            <a class="btn btn-success btn-sm shadow-sm" 
+                               href="{% url 'adminpanel:doctor_appointments' d.id %}">
+                                View
+                            </a>
+                        </td>
+
+                        <td class="text-center action-btn">
+                            <a class="btn btn-warning btn-sm shadow-sm" 
+                               href="{% url 'adminpanel:doctor_patients' d.id %}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            No doctors found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Doctors List</h2>
+
+<table class="table table-bordered table-striped mt-4">
+    <thead class="table-primary">
+        <tr>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Profile</th>
+            <th>Appointments</th>
+            <th>Patients</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.email }}</td>
+            <td>{{ d.role }}</td>
+            <td><a class="btn btn-info btn-sm" href="{% url 'adminpanel:doctor_profile' d.id %}">View</a></td>
+            <td><a class="btn btn-success btn-sm" href="{% url 'adminpanel:doctor_appointments' d.id %}">View</a></td>
+            <td><a class="btn btn-warning btn-sm" href="{% url 'adminpanel:doctor_patients' d.id %}">View</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No doctors found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

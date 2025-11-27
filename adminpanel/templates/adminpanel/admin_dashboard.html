@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Dashboard Wrapper with Background Image -->
+<div style="
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO4ncWLBvKCVciKXjH0vj4S8ibnCuRC4rkvw&s');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 50px 30px;
+    border-radius: 15px;
+    min-height: 80vh;
+">
+
+<!-- ====== Custom Dashboard Styles ====== -->
+<style>
+    .dashboard-title {
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #fff;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 18px;
+        padding: 25px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+    }
+
+    .stat-card .icon-bg {
+        position: absolute;
+        right: -15px;
+        bottom: -15px;
+        opacity: 0.25;
+        font-size: 5rem;
+    }
+
+    .stat-number {
+        font-size: 2.3rem;
+        font-weight: 700;
+        margin: 0;
+        animation: fadeIn 1s ease;
+    }
+
+    .stat-title {
+        font-size: 1rem;
+        font-weight: 600;
+        opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h2 class="dashboard-title">Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Doctors -->
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #007bff, #0056d2);">
+            <p class="stat-title">Total Doctors</p>
+            <h2 class="stat-number">{{ total_doctors }}</h2>
+            <div class="icon-bg">🧑‍⚕️</div>
+        </div>
+    </div>
+
+    <!-- Specializations -->
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #28a745, #1e7e34);">
+            <p class="stat-title">Total Specializations</p>
+            <h2 class="stat-number">{{ total_specializations }}</h2>
+            <div class="icon-bg">📚</div>
+        </div>
+    </div>
+
+    <!-- Patients -->
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #17a2b8, #0f7687);">
+            <p class="stat-title">Total Patients</p>
+            <h2 class="stat-number">{{ total_patients }}</h2>
+            <div class="icon-bg">🧍‍♂️</div>
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="col-md-3">
+        <div class="stat-card" style="background: linear-gradient(135deg, #dc3545, #a71d2a);">
+            <p class="stat-title">Total Appointments</p>
+            <h2 class="stat-number">{{ total_appointments }}</h2>
+            <div class="icon-bg">📅</div>
+        </div>
+    </div>
+
+</div>
+
+</div> <!-- END Background Wrapper -->
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5>Total Doctors</h5>
+                <h2>{{ total_doctors }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5>Total Specializations</h5>
+                <h2>{{ total_specializations }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5>Total Patients</h5>
+                <h2>{{ total_patients }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body">
+                <h5>Total Appointments</h5>
+                <h2>{{ total_appointments }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %} {% endcomment %}

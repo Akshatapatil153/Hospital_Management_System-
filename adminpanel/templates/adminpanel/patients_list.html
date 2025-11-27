@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ====================== STYLE ====================== -->
+<style>
+    body {
+        background: #f2f6ff;
+        font-family: "Poppins", sans-serif;
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #0d47a1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .patients-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        animation: fadeIn 0.6s ease;
+    }
+
+    table {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #e3f2fd !important;
+        color: #0d47a1 !important;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    tbody tr:hover {
+        background: #f5faff !important;
+        transition: 0.25s ease;
+    }
+
+    .btn-delete {
+        background: #1976d2;
+        border: none;
+        padding: 6px 20px;
+        border-radius: 10px;
+        color: white;
+        font-size: 0.85rem;
+        transition: 0.3s;
+    }
+
+    .btn-delete:hover {
+        background: #0d47a1;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+
+<!-- ====================== CONTENT ====================== -->
+
+<h2 class="page-title">Patients List</h2>
+
+<div class="patients-card">
+
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.email }}</td>
+                <td>
+                    <a class="btn-delete" href="{% url 'adminpanel:delete_patient' p.id %}">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2" class="text-center text-muted py-3">
+                    No patients found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Patients List</h2>
+
+<table class="table table-bordered mt-4">
+    <thead class="table-danger">
+        <tr>
+            <th>Email</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in patients %}
+        <tr>
+            <td>{{ p.email }}</td>
+            <td>
+                <a class="btn btn-danger btn-sm" href="{% url 'adminpanel:delete_patient' p.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No patients found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

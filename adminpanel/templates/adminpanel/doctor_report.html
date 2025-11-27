@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .report-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+    .report-card:hover {
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .table-hover tbody tr:hover {
+        background-color: #f7f7f7;
+    }
+    .section-title {
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="report-card">
+
+        <h2 class="section-title">Doctor Registration Report</h2>
+
+        <form method="POST" class="mt-3">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Select Doctor</label>
+                    <select name="doctor" class="form-control shadow-sm" required>
+                        {% for d in doctors %}
+                            <option value="{{ d.id }}">{{ d.email }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Start Date</label>
+                    <input type="date" name="start" class="form-control shadow-sm" required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">End Date</label>
+                    <input type="date" name="end" class="form-control shadow-sm" required>
+                </div>
+            </div>
+
+            <button class="btn btn-primary px-4 mt-2 shadow-sm">
+                Generate Report
+            </button>
+        </form>
+
+        <hr class="mt-4">
+
+        <h3 class="section-title">Generated Report</h3>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-warning text-center">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Mobile</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in reports %}
+                        <tr>
+                            <td>{{ r.patient_name }}</td>
+                            <td>{{ r.patient_mobile }}</td>
+                            <td>{{ r.date }}</td>
+                            <td>{{ r.time }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr class="text-center">
+                            <td colspan="4" class="text-muted">No data found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

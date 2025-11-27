@@ -1,0 +1,171 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="dashboard-container">
+    <h2 class="mb-4 text-white">Patient Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- Total Appointments -->
+        <div class="col-md-3">
+            <div class="card dashboard-card shadow-sm bg-blue">
+                <div class="card-body text-center text-white">
+                    <i class="bi bi-calendar2-week dashboard-icon"></i>
+                    <h5 class="mt-3">Total Appointments</h5>
+                    <h2 class="fw-bold">{{ total }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approved -->
+        <div class="col-md-3">
+            <div class="card dashboard-card shadow-sm bg-green">
+                <div class="card-body text-center text-white">
+                    <i class="bi bi-check-circle dashboard-icon"></i>
+                    <h5 class="mt-3">Approved</h5>
+                    <h2 class="fw-bold">{{ approved }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancelled -->
+        <div class="col-md-3">
+            <div class="card dashboard-card shadow-sm bg-red">
+                <div class="card-body text-center text-white">
+                    <i class="bi bi-x-circle dashboard-icon"></i>
+                    <h5 class="mt-3">Cancelled</h5>
+                    <h2 class="fw-bold">{{ cancelled }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upcoming -->
+        <div class="col-md-3">
+            <div class="card dashboard-card shadow-sm bg-skyblue">
+                <div class="card-body text-center text-white">
+                    <i class="bi bi-hourglass-split dashboard-icon"></i>
+                    <h5 class="mt-3">Upcoming</h5>
+                    <h2 class="fw-bold">{{ upcoming }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* Background image */
+    
+    .dashboard-container {
+        background-image: url("https://therecursive.com/wp-content/uploads/2024/02/349-10-1024x536.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 40px;
+        border-radius: 15px;
+        min-height: 100vh;
+    }
+    
+    .dashboard-card {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+    
+    .dashboard-icon {
+        font-size: 3rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .dashboard-card:hover .dashboard-icon {
+        transform: scale(1.2);
+    }
+    /* Card Background Colors */
+    
+    .bg-blue {
+        background-color: rgba(25, 118, 210, 0.85);
+    }
+    
+    .bg-green {
+        background-color: rgba(46, 125, 50, 0.85);
+    }
+    
+    .bg-red {
+        background-color: rgba(198, 40, 40, 0.85);
+    }
+    
+    .bg-skyblue {
+        background-color: rgba(0, 188, 212, 0.85);
+    }
+    
+    h5,
+    h2.fw-bold {
+        margin: 0;
+    }
+</style>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Patient Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Total Appointments</h5>
+                <h2>{{ total }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Approved</h5>
+                <h2>{{ approved }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Cancelled</h5>
+                <h2>{{ cancelled }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Upcoming</h5>
+                <h2>{{ upcoming }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %} {% endcomment %}

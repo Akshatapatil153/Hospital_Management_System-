@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="bi bi-calendar2-check text-primary"></i> Appointments</h2>
+
+    <!-- Search + Filter -->
+    <div class="d-flex gap-2">
+        <form method="get" class="d-flex">
+            <input type="text" name="search" class="form-control form-control-sm"
+                   placeholder="Search patient..." value="{{ request.GET.search }}">
+        </form>
+
+        <form method="get">
+            <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">All Status</option>
+                <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+                <option value="Approved" {% if request.GET.status == "Approved" %}selected{% endif %}>Approved</option>
+                <option value="Cancelled" {% if request.GET.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-primary">
+        <tr>
+            <th><i class="bi bi-person"></i> Patient</th>
+            <th><i class="bi bi-phone"></i> Mobile</th>
+            <th><i class="bi bi-calendar-event"></i> Date</th>
+            <th><i class="bi bi-clock"></i> Time</th>
+            <th><i class="bi bi-clipboard-heart"></i> Symptoms</th>
+            <th><i class="bi bi-flag"></i> Status</th>
+            <th width="200"><i class="bi bi-gear"></i> Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.patient_mobile }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.symptoms }}</td>
+
+            <!-- Status Badge -->
+            <td>
+                {% if a.status == "Pending" %}
+                    <span class="badge bg-warning text-dark">
+                        <i class="bi bi-hourglass-split"></i> Pending
+                    </span>
+
+                {% elif a.status == "Approved" %}
+                    <span class="badge bg-success">
+                        <i class="bi bi-check-circle"></i> Approved
+                    </span>
+
+                {% elif a.status == "Cancelled" %}
+                    <span class="badge bg-danger">
+                        <i class="bi bi-x-circle"></i> Cancelled
+                    </span>
+                {% endif %}
+            </td>
+
+            <!-- Action Buttons -->
+            <td>
+                {% if a.status == "Pending" %}
+                    <a class="btn btn-success btn-sm"
+                       href="{% url 'doctor:approve_appointment' a.pk %}">
+                        <i class="bi bi-check-circle-fill"></i> Approve
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       href="{% url 'doctor:cancel_appointment' a.pk %}"
+                       onclick="return confirm('Cancel this appointment?');">
+                        <i class="bi bi-x-circle-fill"></i> Cancel
+                    </a>
+
+                {% else %}
+                    <button class="btn btn-secondary btn-sm disabled">
+                        <i class="bi bi-info-circle"></i> No Actions
+                    </button>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center py-3">
+                <i class="bi bi-exclamation-circle text-muted fs-4"></i><br>
+                <span class="text-muted">No appointments found</span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Appointments</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-primary">
+        <tr>
+            <th>Patient</th>
+            <th>Mobile</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Symptoms</th>
+            <th>Status</th>
+            <th width="180">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.patient_mobile }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>{{ a.symptoms }}</td>
+            <td>{{ a.status }}</td>
+
+            <td>
+                {% if a.status == "Pending" %}
+                    <a class="btn btn-success btn-sm" href="{% url 'doctor:approve_appointment' a.pk %}">Approve</a>
+                    <a class="btn btn-danger btn-sm" href="{% url 'doctor:cancel_appointment' a.pk %}"
+                       onclick="return confirm('Cancel this appointment?');">
+                        Cancel
+                    </a>
+                {% elif a.status == "Approved" %}
+                    <span class="badge bg-success">{{ a.status }}</span>
+                {% elif a.status == "Cancelled" %}
+                    <span class="badge bg-danger">{{ a.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">No appointments found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

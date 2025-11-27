@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .page-title {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 25px;
+    }
+
+    .search-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .search-input {
+        border-radius: 12px;
+        height: 48px;
+        padding-left: 18px;
+        font-size: 16px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #eef7ff !important;
+    }
+
+    .view-btn:hover {
+        transform: scale(1.05);
+        transition: 0.2s;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="search-card">
+
+        <h2 class="page-title">Search Doctor</h2>
+
+        <!-- Search Box -->
+        <form method="GET" class="mb-4">
+            <input 
+                type="text" 
+                name="q" 
+                class="form-control search-input shadow-sm" 
+                placeholder="Search doctor by email, name, or specialization..." 
+                value="{{ query }}"
+            >
+        </form>
+
+        <!-- Doctor Results Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover shadow-sm align-middle">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>Email</th>
+                        <th>Profile</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in doctors %}
+                    <tr>
+                        <td class="fw-semibold">{{ d.email }}</td>
+                        <td class="text-center">
+                            <a class="btn btn-info btn-sm view-btn shadow-sm"
+                               href="{% url 'adminpanel:doctor_profile' d.id %}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-center text-muted py-3">
+                            No matches found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Search Doctor</h2>
+
+<form method="GET" class="mb-4">
+    <input type="text" name="q" class="form-control" placeholder="Search doctor..." value="{{ query }}">
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>Email</th>
+            <th>Profile</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.email }}</td>
+            <td><a class="btn btn-info" href="{% url 'adminpanel:doctor_profile' d.id %}">View</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No matches found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}

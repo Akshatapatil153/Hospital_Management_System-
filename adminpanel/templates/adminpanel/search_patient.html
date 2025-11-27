@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Light Blue Gradient Background */
+    body {
+        background: linear-gradient(135deg, #e8f1ff, #cfe5ff);
+        background-attachment: fixed;
+    }
+
+    /* Title Box */
+    .search-title {
+        background: #1976d2;
+        padding: 18px 25px;
+        color: white;
+        border-radius: 10px;
+        font-size: 26px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+
+    /* Search Container */
+    .search-container {
+        background: #ffffffdd;
+        padding: 25px;
+        margin-top: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        backdrop-filter: blur(5px);
+    }
+
+    /* Search Input */
+    .search-input {
+        border-radius: 30px;
+        padding: 12px 18px;
+        border: 2px solid #1976d2;
+        transition: 0.3s;
+    }
+
+    .search-input:focus {
+        border-color: #0d47a1;
+        box-shadow: 0 0 8px rgba(25, 118, 210, 0.5);
+    }
+
+    /* Table Styling */
+    .custom-table {
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        margin-top: 25px;
+    }
+
+    thead {
+        background: #1976d2;
+        color: white;
+        font-size: 16px;
+    }
+
+    tbody tr {
+        transition: 0.3s;
+    }
+
+    tbody tr:hover {
+        background-color: #e8f2ff;
+        transform: scale(1.01);
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="search-title">🔍 Search Patient</div>
+
+    <div class="search-container">
+        <form method="GET">
+            <input type="text"
+                   name="q"
+                   class="form-control search-input"
+                   placeholder="Search patient by email…"
+                   value="{{ query }}">
+        </form>
+    </div>
+
+    <div class="custom-table">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td>{{ p.email }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td class="text-center text-muted">No patients found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% block content %}
+
+<h2>Search Patient</h2>
+
+<form method="GET" class="mb-4">
+    <input type="text" name="q" class="form-control" placeholder="Search patient..." value="{{ query }}">
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-success">
+        <tr>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in patients %}
+        <tr>
+            <td>{{ p.email }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="1">No matches found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %} {% endcomment %}
